@@ -772,8 +772,22 @@ Additional clues: {additional_clues}
             # Keep only the five highest-ranked candidates
             results = results[:5]
 
-            st.success(
-                f"Found {len(results)} potential candidates!"
+            st.markdown(
+                f"""
+                <div style="
+                    background-color: #fff0f0;
+                    border: 1px solid #990000;
+                    border-radius: 8px;
+                    padding: 12px 16px;
+                    color: #660000;
+                    font-size: 17px;
+                    font-weight: 600;
+                    margin-bottom: 20px;
+                ">
+                    Found {len(results)} potential candidates!
+                </div>
+                """,
+                unsafe_allow_html=True
             )
 
             # ==========================================
@@ -814,8 +828,23 @@ Additional clues: {additional_clues}
                             "Unknown title"
                         )
 
-                        st.error(
-                            f"Gemini error on candidate {index + 1}: {title}"
+                        st.markdown(
+                            f"""
+                            <div style="
+                                background-color: #990000;
+                                border: 1px solid #660000;
+                                border-radius: 8px;
+                                padding: 12px 16px;
+                                color: #ffffff;
+                                font-size: 16px;
+                                font-weight: 600;
+                                margin-bottom: 10px;
+                                overflow-wrap: anywhere;
+                            ">
+                                Gemini error on candidate {index + 1}: {title}
+                            </div>
+                            """,
+                            unsafe_allow_html=True
                         )
 
                         st.code(
