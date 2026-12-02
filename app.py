@@ -297,6 +297,19 @@ div[data-testid="stDownloadButton"] button:hover div {
     -webkit-text-fill-color: #ffffff !important;
 }
 
+/* Success notification */
+div[data-testid="stAlert"][data-baseweb="notification"] {
+    background-color: #fff0f0 !important;
+    border: 1px solid #990000 !important;
+    color: #660000 !important;
+}
+
+div[data-testid="stAlert"][data-baseweb="notification"] p,
+div[data-testid="stAlert"][data-baseweb="notification"] span,
+div[data-testid="stAlert"][data-baseweb="notification"] div {
+    color: #660000 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
