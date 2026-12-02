@@ -21,6 +21,7 @@ st.set_page_config(
 # 2. CUSTOM WEBSITE DESIGN
 # ==========================================
 
+
 st.markdown("""
 <style>
 
@@ -297,22 +298,49 @@ div[data-testid="stDownloadButton"] button:hover div {
     -webkit-text-fill-color: #ffffff !important;
 }
 
-/* Success notification */
-div[data-testid="stAlert"][data-baseweb="notification"] {
+/* Archive of Elsewhere custom notifications */
+.aoe-success-notice,
+.aoe-success-notice * {
     background-color: #fff0f0 !important;
-    border: 1px solid #990000 !important;
+    border-color: #990000 !important;
     color: #660000 !important;
+    -webkit-text-fill-color: #660000 !important;
 }
 
-div[data-testid="stAlert"][data-baseweb="notification"] p,
-div[data-testid="stAlert"][data-baseweb="notification"] span,
-div[data-testid="stAlert"][data-baseweb="notification"] div {
-    color: #660000 !important;
+.aoe-success-notice {
+    border: 1px solid #990000 !important;
+    border-radius: 8px !important;
+    padding: 12px 16px !important;
+    margin: 12px 0 !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    line-height: 1.5 !important;
+}
+
+.aoe-error-notice,
+.aoe-error-notice * {
+    background-color: #990000 !important;
+    border-color: #770000 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+.aoe-error-notice {
+    border: 1px solid #770000 !important;
+    border-radius: 8px !important;
+    padding: 12px 16px !important;
+    margin: 12px 0 !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere !important;
+}
+
+.aoe-error-notice strong {
+    font-weight: 700 !important;
 }
 
 </style>
 """, unsafe_allow_html=True)
-
 
 # ==========================================
 # 3. API CLIENTS
