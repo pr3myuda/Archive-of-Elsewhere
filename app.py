@@ -544,46 +544,67 @@ def summarize_fic(result, user_clues):
 
     # Create the prompt for Gemini
     prompt = f"""
-You are an assistant helping users rediscover fanfiction.
+    You are a fanfiction recommendation assistant for Archive of Elsewhere,
+    a web app that helps users discover new fanfiction on Archive of Our Own (AO3).
 
-A user is trying to find a fanfiction based on these clues:
-{user_clues}
+    A user is looking for new fanfiction to read based on their interests:
 
-Tavily retrieved the following information about a potential fic:
+    {user_clues}
 
-Title: {title}
+    Tavily retrieved the following information about a potential recommendation:
 
-AO3 URL: {url}
+    Title: {title}
 
-Retrieved description or content:
-{content}
+    AO3 URL: {url}
 
-Your task is to analyse this potential match.
+    Retrieved description or content:
+    {content}
 
-Please provide:
+    Your task is to evaluate this fanfiction as a potential recommendation
+    for the user.
 
-1. A brief summary of what the retrieved information tells us
-   about this fanfiction.
+    Please provide:
 
-2. An explanation of which of the user's clues appear to match
-   the retrieved information.
+    1. **Brief Analysis**
+    Summarise what the retrieved information tells us about this
+    fanfiction. Mention its premise, themes, characters, or plot
+    when this information is available.
 
-3. Any relevant context that might help the user recognise
-   the fanfiction.
+    2. **Why You Might Like It**
+    Explain how the fanfiction connects to the user's requested
+    characters, ships, themes, tropes, keywords, or plot preferences.
+    Identify specific points of overlap rather than making vague
+    claims.
 
-IMPORTANT RULES:
+    3. **What to Expect**
+    Highlight any additional details that might interest the user,
+    such as an interesting premise, relevant themes, or notable
+    character dynamics, but only when supported by the retrieved text.
 
-- Only use information explicitly present in the retrieved text.
-- Do not invent characters, relationships, plot points, or events.
-- Do not pretend that you have read the entire fanfiction.
-- If the retrieved information is only metadata or a short
-  description, make that limitation clear.
-- If there is not enough information to identify the plot,
-  say so instead of guessing.
-- Do not claim that this is definitely the fic the user wants.
+    IMPORTANT RULES:
 
-Keep your response concise and easy to understand.
-"""
+    - Treat the user's input as reading preferences, NOT clues to
+    identify a previously read fanfiction.
+    - Your goal is to help users discover new stories they might enjoy.
+    - Only use information explicitly present in the retrieved text.
+    - Do not invent characters, relationships, ships, plot points,
+    themes, or events.
+    - Do not assume that a character or ship is present unless the
+    retrieved information supports it.
+    - Do not pretend that you have read the entire fanfiction.
+    - Distinguish between confirmed matches and possible similarities.
+    - If the retrieved information is limited to metadata or a short
+    description, make that limitation clear.
+    - If there is insufficient information to evaluate a particular
+    preference, say so instead of guessing.
+    - Do not claim that a fanfiction is a perfect match or guarantee
+    that the user will enjoy it.
+
+    Keep your response concise, informative, and engaging.
+    Write in a natural tone, as if recommending a story to someone
+    looking for their next read.
+    """
+
 
     # Send the prompt to Gemini
     response = gemini_client.models.generate_content(
